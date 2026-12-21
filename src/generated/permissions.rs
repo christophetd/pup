@@ -209,6 +209,31 @@ pub const REQUIRED_PERMISSIONS: &[RequiredPermission] = &[
         permissions: &["error_tracking_read", "error_tracking_write"],
     },
     RequiredPermission {
+        command: "logs-archive-searches cancel",
+        operator: Some(Operator::Or),
+        permissions: &["logs_write_historical_view", "logs_write_archive_search"],
+    },
+    RequiredPermission {
+        command: "logs-archive-searches create",
+        operator: Some(Operator::Or),
+        permissions: &["logs_write_historical_view", "logs_write_archive_search"],
+    },
+    RequiredPermission {
+        command: "logs-archive-searches get",
+        operator: Some(Operator::Or),
+        permissions: &["logs_read_data"],
+    },
+    RequiredPermission {
+        command: "logs-archive-searches list",
+        operator: Some(Operator::Or),
+        permissions: &["logs_read_data"],
+    },
+    RequiredPermission {
+        command: "logs-archive-searches rehydrate",
+        operator: Some(Operator::Or),
+        permissions: &["logs_write_historical_view"],
+    },
+    RequiredPermission {
         command: "rum exclusion-filters create",
         operator: Some(Operator::Or),
         permissions: &["rum_retention_filters_write"],
