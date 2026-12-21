@@ -6,6 +6,7 @@
 
 pub mod action;
 pub mod authn_mappings;
+pub mod bits_security_analyst;
 pub mod datastores;
 pub mod domain_allowlist;
 pub mod downtime;
@@ -32,6 +33,11 @@ pub enum GeneratedCommand {
         #[command(subcommand)]
         action: action::Command,
     },
+    /// Manage bits_security_analyst resources
+    BitsSecurityAnalyst {
+        #[command(subcommand)]
+        action: bits_security_analyst::Command,
+    },
     /// Manage datastores resources
     Datastores {
         #[command(subcommand)]
@@ -52,6 +58,9 @@ pub enum GeneratedCommand {
 pub async fn run(cfg: &Config, command: GeneratedCommand) -> Result<()> {
     match command {
         GeneratedCommand::Action { action } => action::run(cfg, action).await,
+        GeneratedCommand::BitsSecurityAnalyst { action } => {
+            bits_security_analyst::run(cfg, action).await
+        }
         GeneratedCommand::Datastores { action } => datastores::run(cfg, action).await,
         GeneratedCommand::DomainAllowlist { action } => domain_allowlist::run(cfg, action).await,
         GeneratedCommand::SensitiveDataScanner { action } => {
